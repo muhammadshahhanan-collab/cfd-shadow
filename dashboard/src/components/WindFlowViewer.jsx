@@ -1124,9 +1124,9 @@ export default function WindFlowViewer() {
     aboveHorizon: false,
   });
   const [hkoAirTemp, setHkoAirTemp] = useState(null);
-  /** Live deploy: whole-area IDW only (road temp kept in code, off by default). */
+  /** Area / road air-temp layers off until the user toggles them on. */
   const [showAirTempRoads, setShowAirTempRoads] = useState(false);
-  const [showAirTempArea, setShowAirTempArea] = useState(true);
+  const [showAirTempArea, setShowAirTempArea] = useState(false);
   const [airTempLayerMeta, setAirTempLayerMeta] = useState(null);
 
   useEffect(() => {
@@ -1388,7 +1388,7 @@ export default function WindFlowViewer() {
     let airTempRoadsGroup = null;
     let airTempAreaGroup = null;
     let airTempPayloadCache = null;
-    let airTempMode = { roads: false, area: true };
+    let airTempMode = { roads: false, area: false };
     let roadsPayloadCache = null;
 
     function disposeAirTempObject(obj) {
